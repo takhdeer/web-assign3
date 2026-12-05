@@ -1,11 +1,13 @@
-import express from 'express';
-import paintingsRouter from './routes/paintings.js';
+const express = require('express')
+const paintingsRouter = require('./routes/paintings.js');
+const singlePaintingRouter = require('./routes/singlePainting.js')
 
 const app = express();
 const port = process.env.port || 8081
 
 //routes
 app.use('/api/paintings', paintingsRouter);
+app.use('/api/painting', singlePaintingRouter);
 
 
 app.listen(port, () => {
