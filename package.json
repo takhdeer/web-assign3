@@ -1,11 +1,23 @@
 {
   "name": "node",
   "module": "index.js",
-  "type": "module",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "nodemon --watch ./ --ext '*' --exec bun index.js"
+  },
+  "nodemonConfig": {
+    "watchOptions": {
+      "ignored": ["**/.git/**", "**/node_modules/**"]
+    }
+  },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "nodemon": "^3.1.14"
   },
   "peerDependencies": {
     "typescript": "^5"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }

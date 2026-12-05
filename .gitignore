@@ -1,2 +1,6 @@
 # macOS files
 .DS_Store
+
+# files
+.env
+/node_modules
