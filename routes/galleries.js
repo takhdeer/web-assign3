@@ -1,19 +1,20 @@
 const express = require('express')
 const router = express.Router();
-const paintings = require('../utils/readPaintings')
+const galleries = require('../utils/readGalleries.js')
 
 router.get('/', (req, res) => {
-    const galleries = paintings.map(p => p.gallery);
     res.json(galleries);
 });
 
-// sort by country
 router.get('/:country', (req, res) => {
     const country = req.params.country;
-    const galleries = paintings
-        .filter(p => p.gallery.country === country)
-        .map(p => p.gallery)
-    res.json(galleries);
+    const searchCountry = country.toLowerCase();
+    const matchingGalleries = galleries
+    .filter(gallery => gallery.GalleryCountry?.toLowerCase() === searchCountry);
+    if (matchingGalleries.length === 0) {
+        return res.json({error: `No galleries found in country: ${country}`});
+    }
+    res.json(matchingGalleries);
 });
 
 module.exports = router
