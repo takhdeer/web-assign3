@@ -7,6 +7,7 @@ const sortByYearRouter = require('./routes/sortByYear.js')
 const textRouter = require('./routes/text.js')
 const colorRouter = require('./routes/color.js')
 const artistsRouter = require('./routes/artists.js')
+const galleriesRouter = require('./routes/galleries.js')
 
 const app = express();
 const port = process.env.port || 8081
@@ -20,6 +21,7 @@ app.use('/api/painting/year', sortByYearRouter);
 app.use('/api/painting/color', colorRouter);
 app.use('/api/painting', singlePaintingRouter);
 app.use('/api/artists', artistsRouter);
+app.use('/api/galleries', galleriesRouter);
 
 app.listen(port, () => {
     console.log(`listening on port ${port}`)
