@@ -12,12 +12,10 @@ router.get('/:text', (req, res) => {
         return res.json({error: 'Text is required'});
     }
 
-    const matchingPaintings = paintings.filter(p => p.title.includes(text));
+    const searchText = text.toLowerCase();
+    const matchingPaintings = paintings.filter(p => p.title.toLowerCase().includes(searchText));
     if (matchingPaintings.length === 0) {
-        return res.json(
-            {error: `No title found with text: ${text}`, 
-            message: 'Check Case Sensitive'} 
-        );
+        return res.json({error: `No title found with text: ${text}`});
     }
     res.json(matchingPaintings);
 });

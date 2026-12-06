@@ -5,11 +5,11 @@ const paintings = require('../utils/readPaintings')
 router.get('/:id', (req, res) => {
     const id = req.params.id;
 
-    if (!id) {res.json({error: `Artist ID is required`})}
-
-    const artist = paintings.find(p => p.artist.artistID === Number(id));
-    if (!artist) {res.json({error: `No artist found with id:${id}`})}
-    else {res.json(artist)};
+    const matchingPaintings = paintings.filter(p => p.artist.artistID === Number(id));
+    if (matchingPaintings.length === 0) {
+        return res.json({error: `No paintings found for artist ID: ${id}`});
+    }
+    res.json(matchingPaintings);
 });
 
 module.exports = router
