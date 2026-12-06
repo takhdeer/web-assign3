@@ -12,8 +12,7 @@ router.get('/:text', (req, res) => {
         return res.json({error: 'Text is required'});
     }
 
-    const searchText = text.toLowerCase();
-    const matchingPaintings = paintings.filter(p => p.title.includes(searchText));
+    const matchingPaintings = paintings.filter(p => p.title.includes(text));
     if (matchingPaintings.length === 0) {
         return res.json(
             {error: `No title found with text: ${text}`, 
