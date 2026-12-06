@@ -7,4 +7,13 @@ router.get('/', (req, res) => {
     res.json(artists);
 });
 
+// sort by country
+router.get('/:country', (req, res) => {
+    const country = req.params.country;
+    const artists = paintings
+        .filter(p => p.gallery.country === country)
+        .map(p => p.artist)
+    res.json(artists);
+});
+
 module.exports = router
