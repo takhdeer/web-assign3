@@ -7,7 +7,7 @@
 ## Overview
 This repository contains the code for a painting gallery API. Built with Node and Express to streamline development and manage traffic. The data is returned in a JSON format.
 
-![Node.js 22.12.0](https://img.shields.io/badge/Node.js-22.12.0-97ca00) ![Express 4.21.1](https://img.shields.io/badge/Express-4.21.1-007ec6) ![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000) ![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?logo=postman&logoColor=white)
+![Node.js 22.12.0](https://img.shields.io/badge/Node.js-22.12.0-97ca00) ![Express 4.21.1](https://img.shields.io/badge/Express-4.21.1-007ec6) ![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-2563EB) ![Bun 1.3.14](https://img.shields.io/badge/Bun-1.3.14-9333EA?logo=bun&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?logo=postman&logoColor=white)
 
 ## Examples
 
